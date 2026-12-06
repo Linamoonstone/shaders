@@ -1,6 +1,6 @@
 // ====== EDIT HERE ======
 // Your Discord invite link (Server settings → Invite people → "never expires").
-const DISCORD_INVITE = "";
+const DISCORD_INVITE = "https://discord.gg/Mdb8YqumJ";
 
 // Visitor stats (free, no cookies): your GoatCounter name, e.g. "lou-shaders"
 // → stats at https://lou-shaders.goatcounter.com. Leave empty to turn counting off.
