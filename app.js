@@ -114,6 +114,28 @@
   if (DISCORD_INVITE) d.href = DISCORD_INVITE;
   else { d.textContent = "Discord link coming soon"; d.classList.add("disabled"); d.removeAttribute("href"); }
 
+  // "New! Discord" pop-up – shown once per visitor (until closed)
+  const POPUP_KEY = "popup-discord-v1";
+  let seen = false;
+  try { seen = localStorage.getItem(POPUP_KEY) === "1"; } catch {}
+  if (DISCORD_INVITE && !seen) {
+    const pop = document.createElement("aside");
+    pop.className = "promo glass";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", "News");
+    pop.innerHTML = `
+      <button class="promo-close" type="button" aria-label="Close">✕</button>
+      <span class="promo-badge">New!</span>
+      <h3>Our Discord server is open ☾</h3>
+      <p>Join Moonstone Shaders for custom shader requests, sneak peeks and new collections first.</p>
+      <a class="btn primary small" href="${DISCORD_INVITE}" target="_blank" rel="noopener">Join the Discord</a>`;
+    document.body.appendChild(pop);
+    const close = () => { pop.classList.remove("show"); try { localStorage.setItem(POPUP_KEY, "1"); } catch {} setTimeout(() => pop.remove(), 400); };
+    pop.querySelector(".promo-close").onclick = close;
+    pop.querySelector("a").addEventListener("click", close);
+    setTimeout(() => pop.classList.add("show"), 1200);
+  }
+
   // copy template
   const cb = document.getElementById("copy-btn");
   cb.onclick = async () => {
