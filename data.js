@@ -2,6 +2,10 @@
 // Your Discord invite link (Server settings → Invite people → "never expires").
 const DISCORD_INVITE = "";
 
+// Visitor stats (free, no cookies): your GoatCounter name, e.g. "lou-shaders"
+// → stats at https://lou-shaders.goatcounter.com. Leave empty to turn counting off.
+const GOATCOUNTER = "";
+
 // Photos: put a screenshot for each preset into the "images" folder, e.g.
 //   presets/Rainbow Collection by Lou - 1 Red.ini  →  images/Rainbow-Collection-1-Red.jpg
 // Until a photo exists, a colour swatch is shown instead.

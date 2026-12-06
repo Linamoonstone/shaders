@@ -95,6 +95,20 @@
     lb.showModal();
   }
 
+  // Visitor stats via GoatCounter (page views + every download click as an event)
+  if (typeof GOATCOUNTER === "string" && GOATCOUNTER) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://gc.zgo.at/count.js";
+    s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+    document.head.appendChild(s);
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[download], #discord-btn");
+      if (!a || !window.goatcounter || !window.goatcounter.count) return;
+      const file = a.id === "discord-btn" ? "Discord" : decodeURIComponent((a.getAttribute("href") || "").split("/").pop());
+      window.goatcounter.count({ path: "download: " + file, title: file, event: true });
+    });
+  }
+
   // Discord
   const d =document.getElementById("discord-btn");
   if (DISCORD_INVITE) d.href = DISCORD_INVITE;
