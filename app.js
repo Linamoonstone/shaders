@@ -102,15 +102,18 @@
     s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
     document.head.appendChild(s);
     document.addEventListener("click", e => {
-      const a = e.target.closest("a[download], #discord-btn");
+      const a = e.target.closest("a[download], #discord-btn, .discord-link, .promo a");
       if (!a || !window.goatcounter || !window.goatcounter.count) return;
-      const file = a.id === "discord-btn" ? "Discord" : decodeURIComponent((a.getAttribute("href") || "").split("/").pop());
+      const file = !a.hasAttribute("download") ? "Discord" : decodeURIComponent((a.getAttribute("href") || "").split("/").pop());
       window.goatcounter.count({ path: "download: " + file, title: file, event: true });
     });
   }
 
   // Discord
   const d =document.getElementById("discord-btn");
+  document.querySelectorAll(".discord-link").forEach(a => {
+    if (DISCORD_INVITE) a.href = DISCORD_INVITE; else a.closest(".notify")?.remove();
+  });
   if (DISCORD_INVITE) d.href = DISCORD_INVITE;
   else { d.textContent = "Discord link coming soon"; d.classList.add("disabled"); d.removeAttribute("href"); }
 

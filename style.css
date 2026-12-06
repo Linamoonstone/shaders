@@ -167,6 +167,10 @@ main { padding: 0 6vw; }
 .steps { padding-left: 1.2em; max-width: 780px; }
 .steps li { margin-bottom: 10px; }
 .note { color: var(--muted); font-size: .92rem; }
+.notify { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+.notify > div { max-width: 640px; }
+.notify h2 { margin: 0 0 8px; }
+.notify p:not(.eyebrow) { color: var(--muted); margin: 0; }
 .custom { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
 .custom p { color: var(--muted); }
 .template { border-radius: 22px; padding: 20px; }
