@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lou's Shaders – ReShade presets for Star Stable Online</title>
+<meta name="description" content="Free ReShade preset collections for Star Stable Online by Lou.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><i class="o5"></i></div>
+
+<header class="hero">
+  <nav class="nav glass">
+    <a href="#" class="logo">Lou's Shaders <span>♥</span></a>
+    <div class="nav-links">
+      <a href="#collections">Collections</a>
+      <a href="#install">How to install</a>
+      <a href="#custom">Custom shader</a>
+    </div>
+  </nav>
+  <div class="hero-text">
+    <p class="eyebrow">ReShade presets for Star Stable Online</p>
+    <h1>Make Jorvik look<br><em>dreamy</em>.</h1>
+    <p class="lead">Free, hand-tuned colour collections, from soft pastels to dark dungeon moods. Download a single preset or a whole collection.</p>
+    <div class="hero-cta">
+      <a class="btn glass primary" href="#collections">Browse collections</a>
+      <a class="btn glass" href="#custom">Request a custom shader</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="collections">
+    <p class="real-note">📸 Every preview is a real, unedited in-game screenshot – the preset looks <strong>1:1 like this in the game</strong>.</p>
+    <div class="filter glass" id="filter" role="tablist" aria-label="Filter collections"></div>
+    <div id="collection-list"></div>
+  </section>
+
+  <section id="install" class="panel glass">
+    <h2>How to install</h2>
+    <ol class="steps">
+      <li><strong>Get ReShade</strong> (free) from <a href="https://reshade.me" target="_blank" rel="noopener">reshade.me</a>.</li>
+      <li>Run the installer, pick <code>SSOClient.exe</code> in your <code>Star Stable Online\client</code> folder and choose <strong>OpenGL</strong>.</li>
+      <li>When asked for effect packages, <strong>select all</strong>. The presets use effects from several packs (qUINT, prod80, SweetFX, AmbientLight, CanvasFog…).</li>
+      <li>Put the downloaded <code>.ini</code> file(s) into the same <code>client</code> folder. For a ZIP, unzip it first.</li>
+      <li>Start the game, open the ReShade menu (default key <kbd>Home</kbd>) and select the preset at the top.</li>
+    </ol>
+    <p class="note">If an effect is missing on your PC, that part is simply skipped. The preset still works but may look a bit different.</p>
+  </section>
+
+  <section id="custom" class="panel glass custom">
+    <div>
+      <h2>Want your own custom shader?</h2>
+      <p>Tell me your dream look and I'll make a preset just for you. Requests go through my Discord server.</p>
+      <a class="btn glass primary" id="discord-btn" href="#" target="_blank" rel="noopener">Join my Discord</a>
+    </div>
+    <div class="template glass">
+      <p class="template-title">Copy this into the <code>#requests</code> channel:</p>
+<pre id="tpl">🎨 Custom shader request
+Main colour(s):
+Mood (bright / soft / dark / dreamy …):
+Fog: yes / no – colour?
+Blur in the background: yes / no
+Reference picture (optional):
+Name for the preset:</pre>
+      <button class="btn glass small" id="copy-btn" type="button">Copy template</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made with ♥ by Lou · Not affiliated with Star Stable Entertainment · All presets are free.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
